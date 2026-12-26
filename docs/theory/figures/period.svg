@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" font-family="sans-serif" font-size="12">
+<rect width="720" height="420" fill="#ffffff"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#222">Period against amplitude</text>
+<line x1="70.0" y1="44" x2="70.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="364.0" x2="700" y2="364.0" stroke="#e3e3e3"/>
+<text x="70.0" y="382" text-anchor="middle" fill="#444">0</text>
+<text x="62" y="368.0" text-anchor="end" fill="#444">7</text>
+<line x1="148.8" y1="44" x2="148.8" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="324.0" x2="700" y2="324.0" stroke="#e3e3e3"/>
+<text x="148.8" y="382" text-anchor="middle" fill="#444">0.2</text>
+<text x="62" y="328.0" text-anchor="end" fill="#444">7.75</text>
+<line x1="227.5" y1="44" x2="227.5" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="284.0" x2="700" y2="284.0" stroke="#e3e3e3"/>
+<text x="227.5" y="382" text-anchor="middle" fill="#444">0.4</text>
+<text x="62" y="288.0" text-anchor="end" fill="#444">8.5</text>
+<line x1="306.2" y1="44" x2="306.2" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="244.0" x2="700" y2="244.0" stroke="#e3e3e3"/>
+<text x="306.2" y="382" text-anchor="middle" fill="#444">0.6</text>
+<text x="62" y="248.0" text-anchor="end" fill="#444">9.25</text>
+<line x1="385.0" y1="44" x2="385.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="204.0" x2="700" y2="204.0" stroke="#e3e3e3"/>
+<text x="385.0" y="382" text-anchor="middle" fill="#444">0.8</text>
+<text x="62" y="208.0" text-anchor="end" fill="#444">10</text>
+<line x1="463.8" y1="44" x2="463.8" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="164.0" x2="700" y2="164.0" stroke="#e3e3e3"/>
+<text x="463.8" y="382" text-anchor="middle" fill="#444">1</text>
+<text x="62" y="168.0" text-anchor="end" fill="#444">10.8</text>
+<line x1="542.5" y1="44" x2="542.5" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="124.0" x2="700" y2="124.0" stroke="#e3e3e3"/>
+<text x="542.5" y="382" text-anchor="middle" fill="#444">1.2</text>
+<text x="62" y="128.0" text-anchor="end" fill="#444">11.5</text>
+<line x1="621.2" y1="44" x2="621.2" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="84.0" x2="700" y2="84.0" stroke="#e3e3e3"/>
+<text x="621.2" y="382" text-anchor="middle" fill="#444">1.4</text>
+<text x="62" y="88.0" text-anchor="end" fill="#444">12.2</text>
+<line x1="700.0" y1="44" x2="700.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="44.0" x2="700" y2="44.0" stroke="#e3e3e3"/>
+<text x="700.0" y="382" text-anchor="middle" fill="#444">1.6</text>
+<text x="62" y="48.0" text-anchor="end" fill="#444">13</text>
+<rect x="70" y="44" width="630" height="320" fill="none" stroke="#888"/>
+<text x="385" y="408" text-anchor="middle" fill="#222">amplitude eps (start x = x* e^eps, y = y*)</text>
+<text transform="translate(16 204) rotate(-90)" text-anchor="middle" fill="#222">period</text>
+<defs><clipPath id="plot"><rect x="70" y="44" width="630" height="320"/></clipPath></defs>
+<g clip-path="url(#plot)">
+<polyline fill="none" stroke="#555555" stroke-width="2" points="70.0,326.9 700.0,326.9 "/>
+<circle cx="109.4" cy="326.5" r="3.5" fill="#d62728"/>
+<circle cx="148.8" cy="325.1" r="3.5" fill="#d62728"/>
+<circle cx="188.1" cy="322.6" r="3.5" fill="#d62728"/>
+<circle cx="227.5" cy="319.0" r="3.5" fill="#d62728"/>
+<circle cx="266.9" cy="314.1" r="3.5" fill="#d62728"/>
+<circle cx="306.2" cy="307.7" r="3.5" fill="#d62728"/>
+<circle cx="345.6" cy="299.7" r="3.5" fill="#d62728"/>
+<circle cx="385.0" cy="289.8" r="3.5" fill="#d62728"/>
+<circle cx="424.4" cy="277.8" r="3.5" fill="#d62728"/>
+<circle cx="463.8" cy="263.5" r="3.5" fill="#d62728"/>
+<circle cx="503.1" cy="246.5" r="3.5" fill="#d62728"/>
+<circle cx="542.5" cy="226.6" r="3.5" fill="#d62728"/>
+<circle cx="581.9" cy="203.4" r="3.5" fill="#d62728"/>
+<circle cx="621.2" cy="176.5" r="3.5" fill="#d62728"/>
+<circle cx="660.6" cy="145.7" r="3.5" fill="#d62728"/>
+</g>
+<rect x="470" y="48" width="224" height="44" fill="#ffffff" fill-opacity="0.9" stroke="#ccc"/>
+<line x1="476" y1="60" x2="492" y2="60" stroke="#555555" stroke-width="2"/><text x="498" y="64" fill="#222">T0 = 2 pi / sqrt(alpha gamma)</text>
+<circle cx="484" cy="78" r="4" fill="#d62728"/><text x="498" y="82" fill="#222">measured period</text>
+</svg>
