@@ -57,7 +57,7 @@ static int phase(void)
         fprintf(values, "| phase | amplitude %.4f | period %.9f, closes to %.2e |\n", eps[k],
                 o.period, hypot(ox[k][M] - ox[k][0], oy[k][M] - oy[k][0]));
     }
-    s[N] = (Series){"equilibrium (gamma/delta, alpha/beta)", &eq[0], &eq[1], 1, "#222222",
+    s[N] = (Series){"equilibrium (x*, y*)", &eq[0], &eq[1], 1, "#222222",
                     SVG_DOTS};
     Chart c = {"Lotka-Volterra orbits", "prey x", "predator y", 0, 3.5, 0, 2.1, NULL, 0, 7};
     return svg_plot(path("phase.svg"), &c, s, N + 1);
@@ -118,6 +118,7 @@ static int invariant(void)
             tx[k][j] = j * every * steps[k];
             vy[k][j] = (lotka_invariant(&P, z) - v0) / energy;
             worst = fmax(worst, fabs(vy[k][j]));
+            vy[k][j] *= 1e12; /* plotted in units of 1e-12 */
             for (long i = 0; i < every && j < M; i++) {
                 lotka_step(&P, z, steps[k]);
             }
@@ -128,7 +129,7 @@ static int invariant(void)
         s[k] = (Series){names[k], tx[k], vy[k], M + 1, colors[k], SVG_LINE};
     }
     Chart c = {"Drift of the conserved quantity, start (2, 0.5)", "t",
-               "(V(t) - V(0)) / (V(0) - V*)", 0, 0, 0, 0, NULL, 0, 0};
+               "(V(t) - V(0)) / (V(0) - V*), units of 1e-12", 0, 0, 0, 0, NULL, 0, 0};
     return svg_plot(path("invariant.svg"), &c, s, 2);
 }
 
@@ -151,7 +152,7 @@ static int period(void)
     Series s[2] = {{"T0 = 2 pi / sqrt(alpha gamma)", lx, ly, 2, "#555555", SVG_LINE},
                    {"measured period", ax, ty, N, "#d62728", SVG_DOTS}};
     Chart c = {"Period against amplitude", "amplitude eps (start x = x* e^eps, y = y*)", "period",
-               0, 1.6, 7, 11.5, NULL, 0, 0};
+               0, 1.6, 7, 13, NULL, 0, 8};
     return svg_plot(path("period.svg"), &c, s, 2);
 }
 
@@ -185,7 +186,7 @@ static int timeseries(void)
                    {"predator y", tx, ys, M + 1, "#d62728", SVG_LINE},
                    {"x* = gamma / delta", hx, hx1, 2, "#9ecae1", SVG_LINE},
                    {"y* = alpha / beta", hx, hy1, 2, "#fcae91", SVG_LINE}};
-    Chart c = {"Populations against time, start (3, 0.5)", "t", "population", 0, tend, 0, 3.2,
+    Chart c = {"Populations against time, start (3, 0.5)", "t", "population", 0, tend, 0, 5,
                NULL, 0, 0};
     return svg_plot(path("timeseries.svg"), &c, s, 4);
 }
