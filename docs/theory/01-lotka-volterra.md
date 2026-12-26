@@ -78,7 +78,7 @@ $$\frac{1}{T}\int_0^T x\,\mathrm{d}t = \frac{\gamma}{\delta} = x^*, \qquad \frac
 
 ![Populations against time](figures/timeseries.svg)
 
-*Figure: $x(t)$ and $y(t)$ on the orbit starting at $(3, 0.5)$ (lines) with their equilibrium values (dashed). The predator peak lags the prey peak by about a quarter of a period; over each period the means equal $x^*$ and $y^*$ although the populations swing far from them.*
+*Figure: $x(t)$ and $y(t)$ on the orbit starting at $(3, 0.5)$ (lines) with their equilibrium values (light horizontal lines). The predator peak lags the prey peak by about a quarter of a period; over each period the means equal $x^*$ and $y^*$ although the populations swing far from them.*
 
 **Assumptions and where they break.** As in S01. This is Volterra's principle in its simplest form: harvesting both species at a rate $h$ changes the averages to $(\gamma + h)/\delta$ and $(\alpha - h)/\beta$, raising the mean prey and lowering the mean predator.
 
