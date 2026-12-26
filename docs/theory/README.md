@@ -1,0 +1,51 @@
+# Theory handbook
+
+Why the program is correct, from the repository alone: every law, theorem and numerical rule the code relies on, each stated in Markdown **with a figure**, the place in the code that implements it, and the test that checks it against theory within a stated tolerance.
+
+- Units: populations and time are pure numbers (a population is a density in arbitrary units, time is in arbitrary units such as years); the rates $\alpha, \beta, \gamma, \delta$ are per unit time.
+- Figures and the numbers quoted in the text are produced by the code itself: `make theory-figs` rewrites [figures/](figures/) and [figures/values.md](figures/values.md).
+- `make theory-check` fails when a statement has no figure, a link or figure is broken, a referenced function or test no longer exists, or a public function is missing from the tables below.
+
+## Pages
+
+1. [Lotka–Volterra predator–prey](01-lotka-volterra.md) — the model, its equilibria and the integrator, the conserved quantity, the small-oscillation period, the time averages
+
+## How the pieces depend on each other
+
+```mermaid
+flowchart TD
+    S01["S01 model, equilibria, Runge-Kutta integration"] --> S02["S02 conserved quantity V(x, y)"]
+    S01 --> S03["S03 small-oscillation period 2 pi / sqrt(alpha gamma)"]
+    S02 --> S03
+    S02 --> S04["S04 time averages equal the equilibrium"]
+```
+
+## Coverage: statement → page → figure → code → test
+
+| ID | Statement | Page | Figure | Code | Test |
+|---|---|---|---|---|---|
+| S01 | $\dot x = \alpha x - \beta x y$, $\dot y = \delta x y - \gamma y$ has the equilibria $(0, 0)$ and $(\gamma/\delta, \alpha/\beta)$; the classical Runge–Kutta method integrates it with global error $O(\Delta t^4)$ | [1](01-lotka-volterra.md) | `figures/phase.svg`, `figures/convergence.svg` | `src/lotka.c#lotka_derivative`, `src/lotka.c#lotka_step`, `src/lotka.c#lotka_equilibrium` | `tests/test_lotka.c#test_equilibrium_is_a_fixed_point`, `tests/test_lotka.c#test_rk4_error_falls_as_dt_to_the_fourth` |
+| S02 | $V = \delta x - \gamma \ln x + \beta y - \alpha \ln y$ is constant along every orbit, so the orbits are closed | [1](01-lotka-volterra.md) | `figures/invariant.svg` | `src/lotka.c#lotka_invariant`, `src/lotka.c#lotka_measure` | `tests/test_lotka.c#test_invariant_is_conserved` |
+| S03 | Small oscillations about the coexistence equilibrium have the period $T_0 = 2\pi/\sqrt{\alpha\gamma}$; the period grows with the amplitude, by an amount proportional to its square for small amplitudes | [1](01-lotka-volterra.md) | `figures/period.svg` | `src/lotka.c#lotka_small_period`, `src/lotka.c#lotka_measure` | `tests/test_lotka.c#test_small_oscillation_period`, `tests/test_lotka.c#test_period_grows_with_amplitude` |
+| S04 | Over one period the mean prey and predator populations equal the equilibrium values $\gamma/\delta$ and $\alpha/\beta$, whatever the amplitude | [1](01-lotka-volterra.md) | `figures/timeseries.svg` | `src/lotka.c#lotka_measure` | `tests/test_lotka.c#test_time_averages_equal_equilibrium` |
+
+## Checks and tolerances
+
+All runs use $\alpha = 2/3$, $\beta = 4/3$, $\gamma = 1$, $\delta = 1$ (equilibrium $(1, 0.5)$, $T_0 = 7.695299$) and the step $\Delta t = 0.002$ unless stated. An orbit of amplitude $\varepsilon$ starts at $x = x^* e^{\varepsilon}$, $y = y^*$.
+
+| Test | What is compared | Tolerance |
+|---|---|---|
+| `test_equilibrium_is_a_fixed_point` | start at $(\gamma/\delta, \alpha/\beta)$, 10 000 steps of $\Delta t = 0.01$: largest relative move; the derivative there | $1 \times 10^{-12}$; exactly 0 |
+| `test_rk4_error_falls_as_dt_to_the_fourth` | start at $(2, 0.5)$: observed order $\log_2(\varepsilon_{\Delta t}/\varepsilon_{\Delta t/2})$ of the error at $t = 10$ for $\Delta t = 0.1, 0.05$ against a run with $\Delta t = 0.001$ | within 2.5 % of 4 |
+| `test_invariant_is_conserved` | $\varepsilon = \ln 2$ (start at $(2, 0.5)$), 20 periods: largest $\lvert V(t) - V(0) \rvert$ divided by $V(0) - V^*$, with $V^*$ the value at the equilibrium | $1 \times 10^{-6}$ |
+| `test_small_oscillation_period` | $\varepsilon = 0.001$, 5 periods: measured period against $T_0$ | $1 \times 10^{-5}$ (relative) |
+| `test_period_grows_with_amplitude` | ratio $(T(2\varepsilon) - T_0)/(T(\varepsilon) - T_0)$ for $\varepsilon = 0.01$; $T$ at $\varepsilon = 0.25, 0.5, 1, 1.5$ | within 2 % of 4; strictly increasing |
+| `test_time_averages_equal_equilibrium` | $\varepsilon = \ln 3$ (start at $(3, 0.5)$), 3 periods: mean $x$ and mean $y$ against $\gamma/\delta$ and $\alpha/\beta$ | $1 \times 10^{-8}$ (relative) |
+
+## Public functions that state no law
+
+These are plumbing; they appear here so that the check can tell "not a law" from "forgotten".
+
+| Function | What it is |
+|---|---|
+| `src/svg.c#svg_plot` | writes the line and point charts of this handbook (`make theory-figs`) |
