@@ -82,11 +82,25 @@ The four-variable membrane of the squid giant axon with the constants of the 195
 | 90 mV shock 5 ms after the first | no second spike | none (Fig. 20) | — | — |
 | Its height at 6 / 8 ms | 77.0 / 97.9 mV | 74 / 98 mV (read off Fig. 20) | 3.0 / 0.1 mV | 5 mV |
 
+### FitzHugh–Nagumo excitable medium
+
+A two-variable reduction of the neuron, $\dot v = v - v^3/3 - w + I$ and $\dot w = \varepsilon(v + a - bw)$, alone and in a sheet where $v$ diffuses. Compared with the crossing of the nullclines, the excitability threshold for slow recovery and the exact front speed ([src/nagumo.c](src/nagumo.c), theory in [docs/theory/06-fitzhugh-nagumo.md](docs/theory/06-fitzhugh-nagumo.md)).
+
+![A broken wave curls into a spiral](docs/theory/figures/fhn-spiral.svg)
+
+| Check ($a = 0.7$, $b = 0.8$, $I = 0$) | Measured | Theory | Difference | Tolerance |
+|---|---|---|---|---|
+| Rest state $v^*$ after 1000 time units | −1.199408035 | Cardano's formula −1.199408035 | $1.8 \times 10^{-14}$ | $1 \times 10^{-9}$ |
+| Threshold in $v$, $\varepsilon = 0.001$ | −0.783533 | middle branch −0.786321 | 0.35 % | 1 % |
+| Its slope in $\varepsilon$ from there / between $\varepsilon = 0.001$ and $0.002$ | 2.788 / 2.702 | $(v_2 - v^*)/(1 - v_2^2)^2 = 2.835$ | 1.7 % / 4.7 % | 5 % |
+| Front speed, $D = 1$ | 0.96234 | $\sqrt{D/6}\,(v^* - 2v_2 + v_3) = 0.96304$ | 0.07 % | 1 % |
+| Excited share at $t = 400$, $b = 0.5$: whole / broken wave | 0 / 0.264 | the wave leaves / a spiral lasts | — | 0 / above 0.05 |
+
 ## Running
 
 ```sh
 make               # build the tests and the figure generator
-make test          # the models against theory (about 3 s)
+make test          # the models against theory (about 6 s)
 make check         # build, tests and the theory handbook check
 make theory-figs   # regenerate docs/theory/figures and values.md
 make theory-check  # docs/theory against the code
@@ -96,7 +110,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Biology: FitzHugh–Nagumo waves, Gray–Scott patterns, flocking and enzyme kinetics.
+Biology: Gray–Scott patterns, flocking and enzyme kinetics.
 
 ## License
 

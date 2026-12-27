@@ -109,3 +109,20 @@ Lotka-Volterra: alpha = 2/3, beta = 4/3, gamma = 1, delta = 1, dt = 0.002 unless
 | hh second shock | 90 mV at 6 ms | rises again, peak 77.01 mV |
 | hh second shock | 90 mV at 8 ms | rises again, peak 97.91 mV |
 | hh second shock | 90 mV rises again from | 5.17 ms after the first shock |
+| fhn rest | a = 0.7, b = 0.8, I = 0 | v* = -1.199408035, w* = -0.624260044 |
+| fhn branches | at w* | v2 = -0.786320973, v3 = 1.985729008; slope of the threshold in eps 2.835299 |
+| fhn threshold | eps = 0.001 | v0 = -0.783533 (first order -0.783486) |
+| fhn threshold | eps = 0.002 | v0 = -0.780831 (first order -0.780650) |
+| fhn threshold | eps = 0.005 | v0 = -0.773142 (first order -0.772144) |
+| fhn threshold | eps = 0.010 | v0 = -0.761374 (first order -0.757968) |
+| fhn threshold | eps = 0.020 | v0 = -0.740405 (first order -0.729615) |
+| fhn threshold | eps = 0.040 | v0 = -0.704387 (first order -0.672909) |
+| fhn threshold | eps = 0.060 | v0 = -0.672839 (first order -0.616203) |
+| fhn threshold | eps = 0.080 | v0 = -0.643943 (first order -0.559497) |
+| fhn front | t = 10 | v = 0 at x = 19.4490 (predicted 19.4490, speed 0.963043) |
+| fhn front | t = 20 | v = 0 at x = 29.0722 (predicted 29.0794, speed 0.963043) |
+| fhn front | t = 30 | v = 0 at x = 38.6954 (predicted 38.7099, speed 0.963043) |
+| fhn front | t = 40 | v = 0 at x = 48.3190 (predicted 48.3403, speed 0.963043) |
+| fhn spiral | b = 0.5, t = 30 | excited share 0.1502 |
+| fhn spiral | b = 0.5, t = 80 | excited share 0.2336 |
+| fhn spiral | b = 0.5, t = 400 | excited share 0.2636 |

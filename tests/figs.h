@@ -15,5 +15,6 @@ int figs_sir(void);
 int figs_logistic(void);
 int figs_fisher(void);
 int figs_hodgkin(void);
+int figs_nagumo(void);
 
 #endif
