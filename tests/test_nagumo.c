@@ -105,25 +105,36 @@ static void test_fhn_front_speed(void)
     CHECK_REL(speed, want, 0.01);
 }
 
-/* S18: a whole wave leaves the sheet at rest; a wave with a free end curls into a spiral that
- * keeps the sheet excited. */
+/* The excited share at t = 400 after a wave was started in the first `rows` of 200 rows. */
+static double excited_at_400(double b, int rows)
+{
+    FhnParams p = P;
+    FhnMedium m;
+    p.b = b;
+    if (fhn_medium_init(&m, &p, 200, 200, 0.5) != 0) {
+        return NAN;
+    }
+    fhn_medium_wave(&m, &p, rows);
+    for (int i = 0; i < 8000; i++) {
+        fhn_medium_step(&m, &p, 1, 0.05);
+    }
+    double share = fhn_medium_excited(&m);
+    fhn_medium_free(&m);
+    return share;
+}
+
+/* S18: a whole wave leaves the sheet at rest. A wave with a free end curls into a spiral that keeps
+ * the sheet excited when b = 0.5; when b = 0.8 the free end draws back and the wave is lost. */
 static void test_fhn_broken_wave_becomes_a_lasting_spiral(void)
 {
-    double left[2] = {NAN, NAN};
-    for (int k = 0; k < 2; k++) {
-        FhnMedium m;
-        if (fhn_medium_init(&m, &P, 200, 200, 0.5) == 0) {
-            fhn_medium_wave(&m, &P, k == 0 ? m.ny : m.ny / 2);
-            for (int i = 0; i < 8000; i++) {
-                fhn_medium_step(&m, &P, 1, 0.05);
-            }
-            left[k] = fhn_medium_excited(&m);
-            fhn_medium_free(&m);
-        }
-    }
-    printf("  excited share at t = 400: whole wave %.4f, broken wave %.4f\n", left[0], left[1]);
-    CHECK(left[0] == 0);
-    CHECK(left[1] > 0.05);
+    double whole = excited_at_400(0.5, 200), spiral = excited_at_400(0.5, 100);
+    double lost = excited_at_400(0.8, 100);
+    printf("  excited share at t = 400: whole wave %.4f, broken wave %.4f, broken wave at b = 0.8 "
+           "%.4f\n",
+           whole, spiral, lost);
+    CHECK(whole == 0);
+    CHECK(spiral > 0.05);
+    CHECK(lost == 0);
 }
 
 int main(void)

@@ -56,7 +56,7 @@ $$v_{\text{th}} = v_2 + \varepsilon\,\frac{v_2 - v^*}{(1 - v_2^2)^2} + O(\vareps
 
 $$c = \sqrt{\frac{D}{6}}\,(v^* - 2 v_2 + v_3) .$$
 
-Behind it $w$ rises and ends the excitation, so the front is followed by a back and a refractory zone. A wave that spans the medium runs out of it and leaves it at rest; a wave with a free end curls around that end into a spiral that excites the medium again and again.
+Behind it $w$ rises and ends the excitation, so the front is followed by a back and a refractory zone. A wave that spans the medium runs out of it and leaves it at rest; a wave with a free end can curl around that end into a spiral that excites the medium again and again. It does so at $b = 0.5$; at $b = 0.8$ the medium is less excitable, the free end draws back and the wave is lost.
 
 ![Travelling front](figures/fhn-front.svg)
 
@@ -64,15 +64,15 @@ Behind it $w$ rises and ends the excitation, so the front is followed by a back 
 
 ![Spiral wave](figures/fhn-spiral.svg)
 
-*Figure: a sheet of 200 × 200 cells of side 0.5 at three times after a wave was started in one half only (dark: $v > 0$; grey: refractory, $w > 0.4$).*
+*Figure: a sheet of 200 × 200 cells of side 0.5 with $b = 0.5$ at three times after a wave was started in one half only (dark: $v > 0$; grey: refractory, $w > 0.4$).*
 
-**Assumptions and where they break.** The medium is uniform and isotropic and $w$ does not diffuse. The speed formula holds for the front alone, $\varepsilon \to 0$; at $\varepsilon = 0.08$ waves are slower, and slower still when they follow one another closely.
+**Assumptions and where they break.** The medium is uniform and isotropic and $w$ does not diffuse. The speed formula holds for the front alone, $\varepsilon \to 0$; at $\varepsilon = 0.08$ waves are slower, and slower still when they follow one another closely. That a front can travel does not guarantee a spiral: there is no simple formula for the excitability below which free ends retract, and the two values of $b$ are only examples from each side.
 
 **Derivation.** Seek $v(x - ct)$ with $v' = -k(v - v^*)(v_3 - v)$, which joins the two states. Putting it into $D v'' + c v' - \tfrac{1}{3}(v - v^*)(v - v_2)(v - v_3) = 0$ and comparing powers of $v$ gives $k = 1/\sqrt{6D}$ and the speed above (Murray 2002, chapter 13).
 
 **Code.** `fhn_front_speed` in `src/nagumo.c` evaluates $c$; `fhn_medium_step` advances the sheet (five-point Laplacian, explicit Euler), `fhn_medium_wave` starts a whole or broken wave and `fhn_medium_excited` measures the excited share.
 
-**Tests.** `test_fhn_front_speed` (speed over 20 time units within 1 % of $c$) and `test_fhn_broken_wave_becomes_a_lasting_spiral` (at $t = 400$ the sheet is at rest after a whole wave, and more than 5 % excited after a broken one).
+**Tests.** `test_fhn_front_speed` (speed over 20 time units within 1 % of $c$) and `test_fhn_broken_wave_becomes_a_lasting_spiral` (at $t = 400$ and $b = 0.5$ the sheet is at rest after a whole wave and more than 5 % excited after a broken one; at $b = 0.8$ it is at rest after a broken one).
 
 ## References
 
