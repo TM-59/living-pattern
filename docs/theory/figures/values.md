@@ -62,3 +62,39 @@ Lotka-Volterra: alpha = 2/3, beta = 4/3, gamma = 1, delta = 1, dt = 0.002 unless
 | logistic convergence | dt = 0.031250 | relative error at t = 5: 3.163e-10 |
 | logistic convergence | dt = 0.015625 | relative error at t = 5: 1.983e-11 |
 | logistic inflection | N0 = 0.004 K | t 7.882075552 (theory 7.882075566), N 124.999999 (K / 2 = 125.0), dN/dt 43.749999999 (r K / 4 = 43.75) |
+| fisher fixation | 2N = 10, 400000 populations | 40069 fixed, share 0.100172 (1/2N = 0.100000, +0.36 standard errors); mean time 17.48 generations (diffusion 18.96) |
+| fisher fixation | 2N = 20, 400000 populations | 20006 fixed, share 0.050015 (1/2N = 0.050000, +0.04 standard errors); mean time 37.25 generations (diffusion 38.98) |
+| fisher fixation | 2N = 40, 400000 populations | 9977 fixed, share 0.024942 (1/2N = 0.025000, -0.23 standard errors); mean time 76.40 generations (diffusion 78.99) |
+| fisher fixation | 2N = 60, 400000 populations | 6643 fixed, share 0.016608 (1/2N = 0.016667, -0.29 standard errors); mean time 116.80 generations (diffusion 118.99) |
+| fisher fixation | 2N = 80, 400000 populations | 5109 fixed, share 0.012773 (1/2N = 0.012500, +1.55 standard errors); mean time 157.78 generations (diffusion 159.00) |
+| fisher fixation | 2N = 100, 400000 populations | 4094 fixed, share 0.010235 (1/2N = 0.010000, +1.49 standard errors); mean time 195.94 generations (diffusion 199.00) |
+| fisher heterozygosity | 2N = 20, t = 10 | 0.298940 (theory 0.299368) |
+| fisher heterozygosity | 2N = 20, t = 20 | 0.179977 (theory 0.179243) |
+| fisher heterozygosity | 2N = 20, t = 30 | 0.106886 (theory 0.107319) |
+| fisher heterozygosity | 2N = 20, t = 40 | 0.063358 (theory 0.064256) |
+| fisher heterozygosity | 2N = 20, t = 50 | 0.038014 (theory 0.038472) |
+| fisher heterozygosity | 2N = 20, t = 60 | 0.022894 (theory 0.023035) |
+| fisher heterozygosity | 2N = 20, t = 70 | 0.013866 (theory 0.013792) |
+| fisher heterozygosity | 2N = 20, t = 80 | 0.008555 (theory 0.008258) |
+| fisher heterozygosity | 2N = 20, t = 90 | 0.004886 (theory 0.004944) |
+| fisher heterozygosity | 2N = 20, t = 100 | 0.003080 (theory 0.002960) |
+| fisher heterozygosity | 2N = 40, t = 10 | 0.387591 (theory 0.388165) |
+| fisher heterozygosity | 2N = 40, t = 20 | 0.300456 (theory 0.301344) |
+| fisher heterozygosity | 2N = 40, t = 30 | 0.232914 (theory 0.233942) |
+| fisher heterozygosity | 2N = 40, t = 40 | 0.180773 (theory 0.181616) |
+| fisher heterozygosity | 2N = 40, t = 50 | 0.141057 (theory 0.140994) |
+| fisher heterozygosity | 2N = 40, t = 60 | 0.109153 (theory 0.109458) |
+| fisher heterozygosity | 2N = 40, t = 70 | 0.084803 (theory 0.084975) |
+| fisher heterozygosity | 2N = 40, t = 80 | 0.065538 (theory 0.065969) |
+| fisher heterozygosity | 2N = 40, t = 90 | 0.050576 (theory 0.051214) |
+| fisher heterozygosity | 2N = 40, t = 100 | 0.039509 (theory 0.039759) |
+| fisher heterozygosity | 2N = 100, t = 10 | 0.452367 (theory 0.452191) |
+| fisher heterozygosity | 2N = 100, t = 20 | 0.409164 (theory 0.408953) |
+| fisher heterozygosity | 2N = 100, t = 30 | 0.370342 (theory 0.369850) |
+| fisher heterozygosity | 2N = 100, t = 40 | 0.335247 (theory 0.334486) |
+| fisher heterozygosity | 2N = 100, t = 50 | 0.302859 (theory 0.302503) |
+| fisher heterozygosity | 2N = 100, t = 60 | 0.273280 (theory 0.273578) |
+| fisher heterozygosity | 2N = 100, t = 70 | 0.247673 (theory 0.247419) |
+| fisher heterozygosity | 2N = 100, t = 80 | 0.224214 (theory 0.223762) |
+| fisher heterozygosity | 2N = 100, t = 90 | 0.203096 (theory 0.202366) |
+| fisher heterozygosity | 2N = 100, t = 100 | 0.183201 (theory 0.183016) |
