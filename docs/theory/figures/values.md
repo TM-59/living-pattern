@@ -98,3 +98,31 @@ Lotka-Volterra: alpha = 2/3, beta = 4/3, gamma = 1, delta = 1, dt = 0.002 unless
 | fisher heterozygosity | 2N = 100, t = 80 | 0.224214 (theory 0.223762) |
 | fisher heterozygosity | 2N = 100, t = 90 | 0.203096 (theory 0.202366) |
 | fisher heterozygosity | 2N = 100, t = 100 | 0.183201 (theory 0.183016) |
+| hh rest | u = 0 | m 0.052932, h 0.596121, n 0.317677; residual current -0.004224 uA/cm^2 |
+| hh rest | after 200 ms | u = 0.003621 mV |
+| hh response | 6 mV | peak 5.55 mV, undershoot 2.12 mV, peak to rest 3.048 ms |
+| hh response | 7 mV | peak 102.13 mV, undershoot 11.16 mV, 20 mV to peak 0.626 ms, peak to rest 2.106 ms |
+| hh response | 15 mV | peak 105.41 mV, undershoot 11.18 mV, 20 mV to peak 0.593 ms, peak to rest 2.207 ms |
+| hh response | 90 mV | peak 108.54 mV, undershoot 11.23 mV, peak to rest 2.362 ms |
+| hh threshold | bisected | 6.5021 mV; peak just above it (+0.01 mV) 97.57 mV, just below it (-0.01 mV) 8.58 mV |
+| hh second shock | 90 mV at 5 ms | only decays |
+| hh second shock | 90 mV at 6 ms | rises again, peak 77.01 mV |
+| hh second shock | 90 mV at 8 ms | rises again, peak 97.91 mV |
+| hh second shock | 90 mV rises again from | 5.17 ms after the first shock |
+| fhn rest | a = 0.7, b = 0.8, I = 0 | v* = -1.199408035, w* = -0.624260044 |
+| fhn branches | at w* | v2 = -0.786320973, v3 = 1.985729008; slope of the threshold in eps 2.835299 |
+| fhn threshold | eps = 0.001 | v0 = -0.783533 (first order -0.783486) |
+| fhn threshold | eps = 0.002 | v0 = -0.780831 (first order -0.780650) |
+| fhn threshold | eps = 0.005 | v0 = -0.773142 (first order -0.772144) |
+| fhn threshold | eps = 0.010 | v0 = -0.761374 (first order -0.757968) |
+| fhn threshold | eps = 0.020 | v0 = -0.740405 (first order -0.729615) |
+| fhn threshold | eps = 0.040 | v0 = -0.704387 (first order -0.672909) |
+| fhn threshold | eps = 0.060 | v0 = -0.672839 (first order -0.616203) |
+| fhn threshold | eps = 0.080 | v0 = -0.643943 (first order -0.559497) |
+| fhn front | t = 10 | v = 0 at x = 19.4490 (predicted 19.4490, speed 0.963043) |
+| fhn front | t = 20 | v = 0 at x = 29.0722 (predicted 29.0794, speed 0.963043) |
+| fhn front | t = 30 | v = 0 at x = 38.6954 (predicted 38.7099, speed 0.963043) |
+| fhn front | t = 40 | v = 0 at x = 48.3190 (predicted 48.3403, speed 0.963043) |
+| fhn spiral | b = 0.5, t = 30 | excited share 0.1502 |
+| fhn spiral | b = 0.5, t = 80 | excited share 0.2336 |
+| fhn spiral | b = 0.5, t = 400 | excited share 0.2636 |

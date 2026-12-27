@@ -210,7 +210,7 @@ int main(int argc, char **argv)
                     "dt = %.3f unless stated.\n\n| Figure | Point | Value |\n|---|---|---|\n",
             DT);
     int bad = phase() | convergence() | invariant() | period() | timeseries() |
-              figs_sir() | figs_logistic() | figs_fisher();
+              figs_sir() | figs_logistic() | figs_fisher() | figs_hodgkin() | figs_nagumo();
     if (fclose(values) != 0 || bad) {
         fprintf(stderr, "theory_figs: could not write every figure\n");
         return 1;
