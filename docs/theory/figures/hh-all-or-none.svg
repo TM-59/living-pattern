@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" font-family="sans-serif" font-size="12">
+<rect width="720" height="420" fill="#ffffff"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#222">All-or-none response</text>
+<line x1="70.0" y1="44" x2="70.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="364.0" x2="700" y2="364.0" stroke="#e3e3e3"/>
+<text x="70.0" y="382" text-anchor="middle" fill="#444">0</text>
+<text x="62" y="368.0" text-anchor="end" fill="#444">0</text>
+<line x1="148.8" y1="44" x2="148.8" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="324.0" x2="700" y2="324.0" stroke="#e3e3e3"/>
+<text x="148.8" y="382" text-anchor="middle" fill="#444">2</text>
+<text x="62" y="328.0" text-anchor="end" fill="#444">20</text>
+<line x1="227.5" y1="44" x2="227.5" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="284.0" x2="700" y2="284.0" stroke="#e3e3e3"/>
+<text x="227.5" y="382" text-anchor="middle" fill="#444">4</text>
+<text x="62" y="288.0" text-anchor="end" fill="#444">40</text>
+<line x1="306.2" y1="44" x2="306.2" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="244.0" x2="700" y2="244.0" stroke="#e3e3e3"/>
+<text x="306.2" y="382" text-anchor="middle" fill="#444">6</text>
+<text x="62" y="248.0" text-anchor="end" fill="#444">60</text>
+<line x1="385.0" y1="44" x2="385.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="204.0" x2="700" y2="204.0" stroke="#e3e3e3"/>
+<text x="385.0" y="382" text-anchor="middle" fill="#444">8</text>
+<text x="62" y="208.0" text-anchor="end" fill="#444">80</text>
+<line x1="463.8" y1="44" x2="463.8" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="164.0" x2="700" y2="164.0" stroke="#e3e3e3"/>
+<text x="463.8" y="382" text-anchor="middle" fill="#444">10</text>
+<text x="62" y="168.0" text-anchor="end" fill="#444">100</text>
+<line x1="542.5" y1="44" x2="542.5" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="124.0" x2="700" y2="124.0" stroke="#e3e3e3"/>
+<text x="542.5" y="382" text-anchor="middle" fill="#444">12</text>
+<text x="62" y="128.0" text-anchor="end" fill="#444">120</text>
+<line x1="621.2" y1="44" x2="621.2" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="84.0" x2="700" y2="84.0" stroke="#e3e3e3"/>
+<text x="621.2" y="382" text-anchor="middle" fill="#444">14</text>
+<text x="62" y="88.0" text-anchor="end" fill="#444">140</text>
+<line x1="700.0" y1="44" x2="700.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="44.0" x2="700" y2="44.0" stroke="#e3e3e3"/>
+<text x="700.0" y="382" text-anchor="middle" fill="#444">16</text>
+<text x="62" y="48.0" text-anchor="end" fill="#444">160</text>
+<rect x="70" y="44" width="630" height="320" fill="none" stroke="#888"/>
+<text x="385" y="408" text-anchor="middle" fill="#222">initial depolarisation (mV)</text>
+<text transform="translate(16 204) rotate(-90)" text-anchor="middle" fill="#222">peak u (mV)</text>
+<line x1="326.0" y1="44" x2="326.0" y2="364" stroke="#666" stroke-dasharray="5 4"/>
+<text x="330.0" y="356" fill="#444">threshold</text>
+<defs><clipPath id="plot"><rect x="70" y="44" width="630" height="320"/></clipPath></defs>
+<g clip-path="url(#plot)">
+<circle cx="89.7" cy="364.0" r="3.5" fill="#1f77b4"/>
+<circle cx="99.5" cy="363.9" r="3.5" fill="#1f77b4"/>
+<circle cx="109.4" cy="363.9" r="3.5" fill="#1f77b4"/>
+<circle cx="119.2" cy="363.9" r="3.5" fill="#1f77b4"/>
+<circle cx="129.1" cy="363.9" r="3.5" fill="#1f77b4"/>
+<circle cx="138.9" cy="363.9" r="3.5" fill="#1f77b4"/>
+<circle cx="148.8" cy="363.8" r="3.5" fill="#1f77b4"/>
+<circle cx="158.6" cy="363.8" r="3.5" fill="#1f77b4"/>
+<circle cx="168.4" cy="363.8" r="3.5" fill="#1f77b4"/>
+<circle cx="178.3" cy="363.8" r="3.5" fill="#1f77b4"/>
+<circle cx="188.1" cy="363.8" r="3.5" fill="#1f77b4"/>
+<circle cx="198.0" cy="363.7" r="3.5" fill="#1f77b4"/>
+<circle cx="207.8" cy="363.7" r="3.5" fill="#1f77b4"/>
+<circle cx="217.7" cy="363.7" r="3.5" fill="#1f77b4"/>
+<circle cx="227.5" cy="363.7" r="3.5" fill="#1f77b4"/>
+<circle cx="237.3" cy="363.7" r="3.5" fill="#1f77b4"/>
+<circle cx="247.2" cy="363.6" r="3.5" fill="#1f77b4"/>
+<circle cx="257.0" cy="363.6" r="3.5" fill="#1f77b4"/>
+<circle cx="266.9" cy="363.6" r="3.5" fill="#1f77b4"/>
+<circle cx="276.7" cy="363.5" r="3.5" fill="#1f77b4"/>
+<circle cx="286.6" cy="354.5" r="3.5" fill="#1f77b4"/>
+<circle cx="296.4" cy="353.8" r="3.5" fill="#1f77b4"/>
+<circle cx="306.2" cy="352.9" r="3.5" fill="#1f77b4"/>
+<circle cx="316.1" cy="351.6" r="3.5" fill="#1f77b4"/>
+<circle cx="325.9" cy="345.1" r="3.5" fill="#1f77b4"/>
+<circle cx="335.8" cy="161.4" r="3.5" fill="#1f77b4"/>
+<circle cx="345.6" cy="159.7" r="3.5" fill="#1f77b4"/>
+<circle cx="355.5" cy="158.8" r="3.5" fill="#1f77b4"/>
+<circle cx="365.3" cy="158.1" r="3.5" fill="#1f77b4"/>
+<circle cx="375.2" cy="157.6" r="3.5" fill="#1f77b4"/>
+<circle cx="385.0" cy="157.1" r="3.5" fill="#1f77b4"/>
+<circle cx="394.8" cy="156.8" r="3.5" fill="#1f77b4"/>
+<circle cx="404.7" cy="156.5" r="3.5" fill="#1f77b4"/>
+<circle cx="414.5" cy="156.2" r="3.5" fill="#1f77b4"/>
+<circle cx="424.4" cy="155.9" r="3.5" fill="#1f77b4"/>
+<circle cx="434.2" cy="155.7" r="3.5" fill="#1f77b4"/>
+<circle cx="444.1" cy="155.5" r="3.5" fill="#1f77b4"/>
+<circle cx="453.9" cy="155.3" r="3.5" fill="#1f77b4"/>
+<circle cx="463.8" cy="155.1" r="3.5" fill="#1f77b4"/>
+<circle cx="473.6" cy="155.0" r="3.5" fill="#1f77b4"/>
+<circle cx="483.4" cy="154.8" r="3.5" fill="#1f77b4"/>
+<circle cx="493.3" cy="154.7" r="3.5" fill="#1f77b4"/>
+<circle cx="503.1" cy="154.6" r="3.5" fill="#1f77b4"/>
+<circle cx="513.0" cy="154.4" r="3.5" fill="#1f77b4"/>
+<circle cx="522.8" cy="154.3" r="3.5" fill="#1f77b4"/>
+<circle cx="532.7" cy="154.2" r="3.5" fill="#1f77b4"/>
+<circle cx="542.5" cy="154.1" r="3.5" fill="#1f77b4"/>
+<circle cx="552.3" cy="154.0" r="3.5" fill="#1f77b4"/>
+<circle cx="562.2" cy="153.9" r="3.5" fill="#1f77b4"/>
+<circle cx="572.0" cy="153.8" r="3.5" fill="#1f77b4"/>
+<circle cx="581.9" cy="153.7" r="3.5" fill="#1f77b4"/>
+<circle cx="591.7" cy="153.7" r="3.5" fill="#1f77b4"/>
+<circle cx="601.6" cy="153.6" r="3.5" fill="#1f77b4"/>
+<circle cx="611.4" cy="153.5" r="3.5" fill="#1f77b4"/>
+<circle cx="621.2" cy="153.4" r="3.5" fill="#1f77b4"/>
+<circle cx="631.1" cy="153.4" r="3.5" fill="#1f77b4"/>
+<circle cx="640.9" cy="153.3" r="3.5" fill="#1f77b4"/>
+<circle cx="650.8" cy="153.2" r="3.5" fill="#1f77b4"/>
+<circle cx="660.6" cy="153.2" r="3.5" fill="#1f77b4"/>
+<circle cx="670.5" cy="153.1" r="3.5" fill="#1f77b4"/>
+<circle cx="680.3" cy="153.1" r="3.5" fill="#1f77b4"/>
+</g>
+<rect x="470" y="48" width="224" height="26" fill="#ffffff" fill-opacity="0.9" stroke="#ccc"/>
+<circle cx="484" cy="60" r="4" fill="#1f77b4"/><text x="498" y="64" fill="#222">peak of the response</text>
+</svg>

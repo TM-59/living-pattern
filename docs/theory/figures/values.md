@@ -98,3 +98,14 @@ Lotka-Volterra: alpha = 2/3, beta = 4/3, gamma = 1, delta = 1, dt = 0.002 unless
 | fisher heterozygosity | 2N = 100, t = 80 | 0.224214 (theory 0.223762) |
 | fisher heterozygosity | 2N = 100, t = 90 | 0.203096 (theory 0.202366) |
 | fisher heterozygosity | 2N = 100, t = 100 | 0.183201 (theory 0.183016) |
+| hh rest | u = 0 | m 0.052932, h 0.596121, n 0.317677; residual current -0.004224 uA/cm^2 |
+| hh rest | after 200 ms | u = 0.003621 mV |
+| hh response | 6 mV | peak 5.55 mV, undershoot 2.12 mV, peak to rest 3.048 ms |
+| hh response | 7 mV | peak 102.13 mV, undershoot 11.16 mV, 20 mV to peak 0.626 ms, peak to rest 2.106 ms |
+| hh response | 15 mV | peak 105.41 mV, undershoot 11.18 mV, 20 mV to peak 0.593 ms, peak to rest 2.207 ms |
+| hh response | 90 mV | peak 108.54 mV, undershoot 11.23 mV, peak to rest 2.362 ms |
+| hh threshold | bisected | 6.5021 mV; peak just above it (+0.01 mV) 97.57 mV, just below it (-0.01 mV) 8.58 mV |
+| hh second shock | 90 mV at 5 ms | only decays |
+| hh second shock | 90 mV at 6 ms | rises again, peak 77.01 mV |
+| hh second shock | 90 mV at 8 ms | rises again, peak 97.91 mV |
+| hh second shock | 90 mV rises again from | 5.17 ms after the first shock |

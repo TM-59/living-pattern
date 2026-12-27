@@ -66,6 +66,22 @@ A neutral allele among $2N$ gene copies; every copy of the next generation picks
 | Mean heterozygosity after 40 generations, $2N = 40$, 50 000 populations | 0.183093 | $H_0(1 - 1/2N)^{40} = 0.181616$ | 1.65 s.e. | 4 s.e. |
 | Mean time of the fixations, $2N = 100$ | 195.2 generations | diffusion limit, about $4N$: 199.0 | 1.9 % | 5 % |
 
+### Hodgkin–Huxley neuron
+
+The four-variable membrane of the squid giant axon with the constants of the 1952 paper, compared with the solutions Hodgkin and Huxley computed by hand calculator ([src/hodgkin.c](src/hodgkin.c), theory in [docs/theory/05-hodgkin-huxley.md](docs/theory/05-hodgkin-huxley.md)).
+
+![Responses to 6, 7, 15 and 90 mV](docs/theory/figures/hh-threshold.svg)
+
+![A second shock during recovery](docs/theory/figures/hh-refractory.svg)
+
+| Check (6.3 °C, $\Delta t = 0.005$ ms) | Measured | 1952 paper | Difference | Tolerance |
+|---|---|---|---|---|
+| Threshold for a sudden depolarisation | 6.502 mV | 6 mV fails, 7 mV fires (Fig. 12) | — | between the two |
+| Spike height after 7 / 15 / 90 / 100 mV | 102.13 / 105.41 / 108.54 / 108.75 mV | 102.1 / 105.4 / 108.5 / 108.8 mV (Table 4) | $\le 0.05$ % | 2 % |
+| Undershoot; rise from 20 mV; fall to rest, after 15 mV | 11.18 mV; 0.593 ms; 2.207 ms | 11.2 mV; 0.59 ms; 2.21 ms (Table 4) | $\le 0.5$ % | 5 % |
+| 90 mV shock 5 ms after the first | no second spike | none (Fig. 20) | — | — |
+| Its height at 6 / 8 ms | 77.0 / 97.9 mV | 74 / 98 mV (read off Fig. 20) | 3.0 / 0.1 mV | 5 mV |
+
 ## Running
 
 ```sh
@@ -80,7 +96,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Biology: the Hodgkin–Huxley neuron, FitzHugh–Nagumo waves, Gray–Scott patterns, flocking and enzyme kinetics.
+Biology: FitzHugh–Nagumo waves, Gray–Scott patterns, flocking and enzyme kinetics.
 
 ## License
 

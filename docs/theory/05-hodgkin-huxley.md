@@ -38,7 +38,7 @@ With $I = 0$ the membrane rests at $u = 0$ with every gate at $x_\infty = \alpha
 
 ![Peak against the size of the shock](figures/hh-all-or-none.svg)
 
-*Figure: the largest depolarisation reached after the shock against the size of the shock. It jumps at the threshold (dashed line).*
+*Figure: the largest depolarisation reached once $u$ rises by itself after the shock (near zero when it only falls back) against the size of the shock. It jumps at the threshold (dashed line).*
 
 **Assumptions and where they break.** As in S13. The threshold holds for an instantaneous shock from rest; a slow stimulus needs more, or never fires. The equations are smooth, so the jump is in truth an extremely steep rise.
 
