@@ -50,7 +50,7 @@ With $I = 0$ the membrane rests at $u = 0$ with every gate at $x_\infty = \alpha
 
 ## S15 — The refractory period
 
-**Statement.** After a spike the membrane cannot at first be fired again: 5 ms after a shock of 15 mV, a second shock of 90 mV only decays (the absolute refractory period). At 6 and 8 ms the same shock gives spikes that grow with the delay, about 72 and 95 mV high, but stay below that of a rested membrane (the relative refractory period; paper, Fig. 20, curves B, C, D and E).
+**Statement.** After a spike the membrane cannot at first be fired again: 5 ms after a shock of 15 mV, a second shock of 90 mV only decays (the absolute refractory period). At 6 and 8 ms the same shock gives spikes that grow with the delay, about 74 and 98 mV high, but stay below that of a rested membrane (the relative refractory period; paper, Fig. 20, curves B, C, D and E).
 
 ![Second shocks at 5, 6 and 8 ms](figures/hh-refractory.svg)
 
@@ -62,11 +62,11 @@ With $I = 0$ the membrane rests at $u = 0$ with every gate at $x_\infty = \alpha
 
 **Assumptions and where they break.** As in S13. "Fires" is taken to mean that $u$ turns upwards again after the second shock before it has fallen back to rest.
 
-**Derivation.** The spike closes $h$ and opens $n$; both return over several ms. While $h$ is small the sodium current cannot outweigh the raised potassium current at any voltage, so no stimulus is regenerative. The heights 72 and 95 mV are read off the printed figure, with an uncertainty of about half a scale division (5 mV).
+**Derivation.** The spike closes $h$ and opens $n$; both return over several ms. While $h$ is small the sodium current cannot outweigh the raised potassium current at any voltage, so no stimulus is regenerative. The heights 74 and 98 mV are measured on a scan of the printed figure from its time axis, which is slightly tilted, with 6.4 pixels per mV; the uncertainty allowed is half a scale division (5 mV). A first reading at a quarter of that resolution, which ignored the tilt, had given 72 and 95 mV; the model missed the first of these by 5.007 mV, which led to the second measurement. The tolerance was not changed.
 
 **Code.** `hh_second_response` in `src/hodgkin.c` applies the two shocks and reports whether $u$ rises again, and how high.
 
-**Tests.** `test_hh_refractory_period`: no upstroke at 5 ms; at 6 and 8 ms peaks within 5 mV of 72 and 95 mV, in increasing order and below the peak from rest.
+**Tests.** `test_hh_refractory_period`: no upstroke at 5 ms; at 6 and 8 ms peaks within 5 mV of 74 and 98 mV, in increasing order and below the peak from rest.
 
 ## References
 

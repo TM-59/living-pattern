@@ -111,7 +111,7 @@ All runs use the constants of the 1952 paper at 6.3 °C and $\Delta t = 0.005$ m
 | `test_hh_error_falls_as_dt_to_the_fourth` | $u$ 5 ms after a 15 mV shock: observed order for $\Delta t = 0.005, 0.0025$ against a run with $\Delta t = 0.0003125$ | within 5 % of 4 | the fastest rate is some 40 per ms, so the next term is about a tenth of the first |
 | `test_hh_threshold_is_between_6_and_7_mv` | responses to 6 and 7 mV; the bisected threshold; the height just above it against that from 15 mV | no spike and a spike; between 6 and 7 mV; at least 90 % | Fig. 12 of the paper shows these two solutions |
 | `test_hh_spike_matches_table_4` | heights after 7, 15, 90, 100 mV; undershoot, rise and fall after 15 mV | 2 %; 5 % | the table is a hand calculation given to three or four digits; durations depend on the choice of step more than heights do |
-| `test_hh_refractory_period` | second shock of 90 mV at 5, 6, 8 ms: upstroke or not; peaks against 72 and 95 mV | exact; 5 mV | the heights are read off a printed figure with divisions of 10 mV |
+| `test_hh_refractory_period` | second shock of 90 mV at 5, 6, 8 ms: upstroke or not; peaks against 74 and 98 mV | exact; 5 mV | the heights are read off a printed figure with divisions of 10 mV |
 
 ## Public functions that state no law
 

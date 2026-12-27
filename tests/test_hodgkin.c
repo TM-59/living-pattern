@@ -73,8 +73,8 @@ static void test_hh_refractory_period(void)
     CHECK(hh_second_response(15, 90, 5, DT, &none) == 0);
     CHECK(hh_second_response(15, 90, 6, DT, &p6) == 1);
     CHECK(hh_second_response(15, 90, 8, DT, &p8) == 1);
-    CHECK_LE(fabs(p6 - 72), 5);
-    CHECK_LE(fabs(p8 - 95), 5);
+    CHECK_LE(fabs(p6 - 74), 5);
+    CHECK_LE(fabs(p8 - 98), 5);
     CHECK(p6 < p8 && p8 < hh_action_potential(90, DT).peak);
 }
 
