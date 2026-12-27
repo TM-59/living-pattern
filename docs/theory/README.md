@@ -12,6 +12,7 @@ Why the program is correct, from the repository alone: every law, theorem and nu
 2. [The SIR epidemic](02-sir.md) — the model and its first integral, the threshold $R_0 = 1$ and the peak, the final size
 3. [Logistic growth](03-logistic.md) — the model and its solution, the fastest growth
 4. [Wright–Fisher genetic drift](04-wright-fisher.md) — the fixation probability, the loss of heterozygosity, the fixation time
+5. [The Hodgkin–Huxley neuron](05-hodgkin-huxley.md) — the membrane equations and the state of rest, the action potential and its threshold, the refractory period
 
 ## How the pieces depend on each other
 
@@ -27,6 +28,8 @@ flowchart TD
     S08["S08 logistic growth and its solution"] --> S09["S09 fastest growth at K / 2"]
     S10["S10 Wright-Fisher drift, fixation probability"] --> S11["S11 loss of heterozygosity"]
     S10 --> S12["S12 fixation takes about 4N generations"]
+    S13["S13 Hodgkin-Huxley membrane, rest"] --> S14["S14 action potential, threshold"]
+    S14 --> S15["S15 refractory period"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -45,6 +48,9 @@ flowchart TD
 | S10 | A neutral allele at frequency $x$ is fixed with probability $x$; a new one with probability $1/(2N)$ | [4](04-wright-fisher.md) | `figures/fisher-trajectories.svg`, `figures/fisher-fixation.svg` | `src/fisher.c#fisher_next`, `src/fisher.c#fisher_transition`, `src/fisher.c#fisher_run`, `src/fisher.c#fisher_fixation_probability` | `tests/test_fisher.c#test_fisher_new_allele_fixes_with_probability_1_over_2n`, `tests/test_fisher.c#test_fisher_fixation_probability_is_the_frequency`, `tests/test_fisher.c#test_fisher_transition_matrix_gives_the_same` |
 | S11 | The expected heterozygosity falls by the factor $1 - 1/(2N)$ per generation | [4](04-wright-fisher.md) | `figures/fisher-heterozygosity.svg` | `src/fisher.c#fisher_heterozygosity`, `src/fisher.c#fisher_next` | `tests/test_fisher.c#test_fisher_heterozygosity_decays` |
 | S12 | The fixation of a new neutral allele takes about $4N$ generations | [4](04-wright-fisher.md) | `figures/fisher-fixation-time.svg` | `src/fisher.c#fisher_fixation_time`, `src/fisher.c#fisher_run` | `tests/test_fisher.c#test_fisher_fixation_takes_4n_generations` |
+| S13 | The Hodgkin–Huxley membrane equations, at rest at $u = 0$ with each gate at $\alpha/(\alpha + \beta)$ | [5](05-hodgkin-huxley.md) | `figures/hh-gates.svg` | `src/hodgkin.c#hh_rates`, `src/hodgkin.c#hh_rest`, `src/hodgkin.c#hh_ionic_current`, `src/hodgkin.c#hh_derivative`, `src/hodgkin.c#hh_step` | `tests/test_hodgkin.c#test_hh_rest`, `tests/test_hodgkin.c#test_hh_error_falls_as_dt_to_the_fourth` |
+| S14 | A sudden depolarisation of 6 mV dies away, one of 7 mV fires an all-or-none action potential with the heights and durations of the 1952 paper | [5](05-hodgkin-huxley.md) | `figures/hh-threshold.svg`, `figures/hh-all-or-none.svg` | `src/hodgkin.c#hh_action_potential`, `src/hodgkin.c#hh_threshold` | `tests/test_hodgkin.c#test_hh_threshold_is_between_6_and_7_mv`, `tests/test_hodgkin.c#test_hh_spike_matches_table_4` |
+| S15 | 5 ms after a spike's stimulus a 90 mV shock does not fire (absolute refractory period); at 6 and 8 ms it gives smaller spikes (relative) | [5](05-hodgkin-huxley.md) | `figures/hh-refractory.svg`, `figures/hh-recovery.svg` | `src/hodgkin.c#hh_second_response` | `tests/test_hodgkin.c#test_hh_refractory_period` |
 
 ## Checks and tolerances
 
@@ -94,6 +100,18 @@ Every run has a fixed seed, so a check gives the same result each time. Four sta
 | `test_fisher_transition_matrix_gives_the_same` | $2N = 10$: rows of $P$ add to 1; 500 applications of $P$ against $i/2N$ | $1 \times 10^{-12}$; $1 \times 10^{-10}$ | rounding; $0.9^{500} \approx 10^{-23}$ of the start is left |
 | `test_fisher_heterozygosity_decays` | $2N = 40$, $x = 0.5$, 50 000 populations: mean $2x(1 - x)$ at $t = 10, 20, 40, 80$ | 4 standard errors (from the sample variance) | sampling error of the mean |
 | `test_fisher_fixation_takes_4n_generations` | $2N = 100$, one copy, 400 000 populations: mean time of the fixations against $\bar t_1(1/2N)$ | 5 % | some 4000 fixations whose times scatter by about 54 % give 4 standard errors = 3.4 %, and the diffusion limit is off by $O(1/2N) = 1$ % |
+
+### Hodgkin–Huxley neuron
+
+All runs use the constants of the 1952 paper at 6.3 °C and $\Delta t = 0.005$ ms unless stated.
+
+| Test | What is compared | Tolerance | Why this tolerance |
+|---|---|---|---|
+| `test_hh_rest` | gates at rest against $\alpha/(\alpha + \beta)$; $\lvert u \rvert$ after 200 ms without stimulus | $1 \times 10^{-12}$ (relative); 0.05 mV | rounding; the paper's leak potential is rounded, and the rest shifts by the residual current over a resting conductance of some 0.7 mS/cm² |
+| `test_hh_error_falls_as_dt_to_the_fourth` | $u$ 5 ms after a 15 mV shock: observed order for $\Delta t = 0.005, 0.0025$ against a run with $\Delta t = 0.0003125$ | within 5 % of 4 | the fastest rate is some 40 per ms, so the next term is about a tenth of the first |
+| `test_hh_threshold_is_between_6_and_7_mv` | responses to 6 and 7 mV; the bisected threshold; the height just above it against that from 15 mV | no spike and a spike; between 6 and 7 mV; at least 90 % | Fig. 12 of the paper shows these two solutions |
+| `test_hh_spike_matches_table_4` | heights after 7, 15, 90, 100 mV; undershoot, rise and fall after 15 mV | 2 %; 5 % | the table is a hand calculation given to three or four digits; durations depend on the choice of step more than heights do |
+| `test_hh_refractory_period` | second shock of 90 mV at 5, 6, 8 ms: upstroke or not; peaks against 72 and 95 mV | exact; 5 mV | the heights are read off a printed figure with divisions of 10 mV |
 
 ## Public functions that state no law
 
