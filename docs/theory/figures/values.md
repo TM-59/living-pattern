@@ -52,3 +52,13 @@ Lotka-Volterra: alpha = 2/3, beta = 4/3, gamma = 1, delta = 1, dt = 0.002 unless
 | sir | R0 = 4.25 | infected 0.984782784, final-size equation 0.984782784; peak i 0.424254593, theory 0.424254592 |
 | sir | R0 = 4.50 | infected 0.988289925, final-size equation 0.988289925; peak i 0.443538579, theory 0.443538578 |
 | sir | R0 = 4.75 | infected 0.990969109, final-size equation 0.990969109; peak i 0.461443450, theory 0.461443449 |
+| logistic | N0 = 0.004 K, 0 <= t <= 15 | largest relative difference from the solution 5.25e-11 |
+| logistic | N0 = 0.200 K, 0 <= t <= 15 | largest relative difference from the solution 2.25e-12 |
+| logistic | N0 = 1.500 K, 0 <= t <= 15 | largest relative difference from the solution 1.21e-11 |
+| logistic convergence | dt = 0.500000 | relative error at t = 5: 1.886e-05 |
+| logistic convergence | dt = 0.250000 | relative error at t = 5: 1.239e-06 |
+| logistic convergence | dt = 0.125000 | relative error at t = 5: 7.944e-08 |
+| logistic convergence | dt = 0.062500 | relative error at t = 5: 5.028e-09 |
+| logistic convergence | dt = 0.031250 | relative error at t = 5: 3.163e-10 |
+| logistic convergence | dt = 0.015625 | relative error at t = 5: 1.983e-11 |
+| logistic inflection | N0 = 0.004 K | t 7.882075552 (theory 7.882075566), N 124.999999 (K / 2 = 125.0), dN/dt 43.749999999 (r K / 4 = 43.75) |

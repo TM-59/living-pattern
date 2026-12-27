@@ -39,6 +39,18 @@ Susceptible, infectious and removed fractions with $\dot s = -\beta s i$, $\dot 
 | Fraction ever infected, $R_0 = 2$ | 0.796812472 | final-size equation 0.796812472 | $4.2 \times 10^{-14}$ in $s_\infty$ | $1 \times 10^{-8}$ |
 | Change of $s + i - \ln(s)/R_0$ over an epidemic, $R_0 = 3$ | $3.9 \times 10^{-14}$ | constant | — | $1 \times 10^{-9}$ |
 
+### Logistic growth
+
+One population with $\dot N = rN(1 - N/K)$, integrated and compared with the analytic solution and with the fastest growth at $N = K/2$ ([src/logistic.c](src/logistic.c), theory in [docs/theory/03-logistic.md](docs/theory/03-logistic.md)).
+
+![Integrated populations on the analytic curves](docs/theory/figures/logistic-curves.svg)
+
+| Check ($r = 0.7$, $K = 250$, $\Delta t = 0.01$) | Measured | Theory | Difference | Tolerance |
+|---|---|---|---|---|
+| Curve for $0 < t \le 20$, $N_0/K = 0.004, 0.2, 0.9, 3$, largest relative difference | $5.1 \times 10^{-10}$ | $K/(1 + (K/N_0 - 1)e^{-rt})$ | — | $1 \times 10^{-8}$ |
+| Time of fastest growth, $N_0 = 0.004K$ | 7.882075552 | $\ln(K/N_0 - 1)/r = 7.882075566$ | $1.8 \times 10^{-9}$ | $1 \times 10^{-5}$ |
+| Fastest growth rate, $N_0 = 0.004K$ | 43.749999999 | $rK/4 = 43.75$ | $1.2 \times 10^{-11}$ | $1 \times 10^{-5}$ |
+
 ## Running
 
 ```sh
@@ -53,7 +65,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Biology: logistic growth, the Hodgkin–Huxley neuron, FitzHugh–Nagumo waves, Gray–Scott patterns, genetic drift, flocking and enzyme kinetics.
+Biology: the Hodgkin–Huxley neuron, FitzHugh–Nagumo waves, Gray–Scott patterns, genetic drift, flocking and enzyme kinetics.
 
 ## License
 
