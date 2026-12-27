@@ -2,13 +2,14 @@
 
 Why the program is correct, from the repository alone: every law, theorem and numerical rule the code relies on, each stated in Markdown **with a figure**, the place in the code that implements it, and the test that checks it against theory within a stated tolerance.
 
-- Units: populations and time are pure numbers (a population is a density in arbitrary units, time is in arbitrary units such as years); the rates $\alpha, \beta, \gamma, \delta$ are per unit time.
+- Units: populations and time are pure numbers unless a page says otherwise (a population is a density in arbitrary units or a fraction, time is in arbitrary units such as years); rates are per unit time.
 - Figures and the numbers quoted in the text are produced by the code itself: `make theory-figs` rewrites [figures/](figures/) and [figures/values.md](figures/values.md).
 - `make theory-check` fails when a statement has no figure, a link or figure is broken, a referenced function or test no longer exists, or a public function is missing from the tables below.
 
 ## Pages
 
 1. [Lotka–Volterra predator–prey](01-lotka-volterra.md) — the model, its equilibria and the integrator, the conserved quantity, the small-oscillation period, the time averages
+2. [The SIR epidemic](02-sir.md) — the model and its first integral, the threshold $R_0 = 1$ and the peak, the final size
 
 ## How the pieces depend on each other
 
@@ -18,6 +19,9 @@ flowchart TD
     S01 --> S03["S03 small-oscillation period 2 pi / sqrt(alpha gamma)"]
     S02 --> S03
     S02 --> S04["S04 time averages equal the equilibrium"]
+    S05["S05 SIR model, first integral"] --> S06["S06 threshold R0 = 1, peak"]
+    S05 --> S07["S07 final size"]
+    S06 --> S07
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -28,8 +32,13 @@ flowchart TD
 | S02 | $V = \delta x - \gamma \ln x + \beta y - \alpha \ln y$ is constant along every orbit, so the orbits are closed | [1](01-lotka-volterra.md) | `figures/invariant.svg` | `src/lotka.c#lotka_invariant`, `src/lotka.c#lotka_measure` | `tests/test_lotka.c#test_invariant_is_conserved` |
 | S03 | Small oscillations about the coexistence equilibrium have the period $T_0 = 2\pi/\sqrt{\alpha\gamma}$; the period grows with the amplitude, by an amount proportional to its square for small amplitudes | [1](01-lotka-volterra.md) | `figures/period.svg` | `src/lotka.c#lotka_small_period`, `src/lotka.c#lotka_measure` | `tests/test_lotka.c#test_small_oscillation_period`, `tests/test_lotka.c#test_period_grows_with_amplitude` |
 | S04 | Over one period the mean prey and predator populations equal the equilibrium values $\gamma/\delta$ and $\alpha/\beta$, whatever the amplitude | [1](01-lotka-volterra.md) | `figures/timeseries.svg` | `src/lotka.c#lotka_measure` | `tests/test_lotka.c#test_time_averages_equal_equilibrium` |
+| S05 | $\dot s = -\beta s i$, $\dot i = \beta s i - \gamma i$, $\dot r = \gamma i$ keeps $s + i + r$ and $s + i - \ln(s)/R_0$ constant | [2](02-sir.md) | `figures/sir-timeseries.svg` | `src/sir.c#sir_derivative`, `src/sir.c#sir_step`, `src/sir.c#sir_invariant`, `src/sir.c#sir_run` | `tests/test_sir.c#test_sir_first_integral_is_constant` |
+| S06 | An epidemic grows if and only if $R_0 s_0 > 1$ ($R_0 = \beta/\gamma$); its peak is $s_0 + i_0 - (1 + \ln R_0 s_0)/R_0$ | [2](02-sir.md) | `figures/sir-phase.svg` | `src/sir.c#sir_r0`, `src/sir.c#sir_peak`, `src/sir.c#sir_run` | `tests/test_sir.c#test_sir_threshold_is_at_r0_one`, `tests/test_sir.c#test_sir_peak` |
+| S07 | The susceptible fraction left at the end solves $\ln(s_0/s_\infty) = R_0 (s_0 + i_0 - s_\infty)$ | [2](02-sir.md) | `figures/sir-final-size.svg` | `src/sir.c#sir_final_susceptible`, `src/sir.c#sir_run` | `tests/test_sir.c#test_sir_final_size` |
 
 ## Checks and tolerances
+
+### Lotka–Volterra
 
 All runs use $\alpha = 2/3$, $\beta = 4/3$, $\gamma = 1$, $\delta = 1$ (equilibrium $(1, 0.5)$, $T_0 = 7.695299$) and the step $\Delta t = 0.002$ unless stated. An orbit of amplitude $\varepsilon$ starts at $x = x^* e^{\varepsilon}$, $y = y^*$.
 
@@ -42,10 +51,22 @@ All runs use $\alpha = 2/3$, $\beta = 4/3$, $\gamma = 1$, $\delta = 1$ (equilibr
 | `test_period_grows_with_amplitude` | ratio $(T(2\varepsilon) - T_0)/(T(\varepsilon) - T_0)$ for $\varepsilon = 0.01$; $T$ at $\varepsilon = 0.25, 0.5, 1, 1.5$ | within 2 % of 4; strictly increasing |
 | `test_time_averages_equal_equilibrium` | $\varepsilon = \ln 3$ (start at $(3, 0.5)$), 3 periods: mean $x$ and mean $y$ against $\gamma/\delta$ and $\alpha/\beta$ | $1 \times 10^{-8}$ (relative) |
 
+### SIR epidemic
+
+All runs use $\gamma = 1$, $\Delta t = 0.002$, $i_0 = 10^{-6}$ and stop when $i < 10^{-14}$.
+
+| Test | What is compared | Tolerance | Why this tolerance |
+|---|---|---|---|
+| `test_sir_first_integral_is_constant` | $R_0 = 3$: largest change of $s + i + r$ and of $C$ | $1 \times 10^{-12}$; $1 \times 10^{-9}$ | rounding over some 20 000 steps; the Runge–Kutta error, about $\Delta t^4 \approx 10^{-11}$ times a constant |
+| `test_sir_threshold_is_at_r0_one` | the $R_0 s_0$ at which the simulated $i$ starts to grow, for $s_0 = 1 - 10^{-6}$ and $0.4$, against 1 | $1 \times 10^{-5}$ | growth is judged after one infectious period, in which $s$ falls by about $i_0 = 10^{-6}$ |
+| `test_sir_peak` | $R_0 = 0.9$: largest $i$ against $i_0$; $R_0 = 1.5, 3, 8$: against $i_{\max}$ | exact; $1 \times 10^{-5}$ (relative) | the peak is placed inside a step to $O(\Delta t^3)$ |
+| `test_sir_final_size` | $R_0 = 0.8, 0.95, 1.05, 1.5, 2, 3, 5$: simulated $s_\infty$ against the root of the final-size equation; the model's own root | $1 \times 10^{-8}$; $1 \times 10^{-12}$ (relative) | integration error plus the infections after the cutoff, at most $10^{-14} R_0/(1 - R_0 s_\infty)$; rounding |
+
 ## Public functions that state no law
 
 These are plumbing; they appear here so that the check can tell "not a law" from "forgotten".
 
 | Function | What it is |
 |---|---|
+| `src/ode.c#ode_rk4` | one classical Runge–Kutta step of any system $y' = f(y)$, shared by the models after the first |
 | `src/svg.c#svg_plot` | writes the line and point charts of this handbook (`make theory-figs`) |
