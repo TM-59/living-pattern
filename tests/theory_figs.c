@@ -1,8 +1,10 @@
 /* Regenerates the figures of docs/theory and the measured values quoted there:
  *   ./theory_figs docs/theory/figures
- * Every curve is computed by src/lotka.c; nothing is drawn by hand. */
+ * The Lotka-Volterra figures are here; each further model has its own tests/figs_<model>.c. Every
+ * curve is computed by the models in src; nothing is drawn by hand. */
 #include "../src/lotka.h"
 #include "../src/svg.h"
+#include "figs.h"
 
 #include <math.h>
 #include <stdio.h>
@@ -11,9 +13,9 @@
 static const LotkaParams P = {2.0 / 3.0, 4.0 / 3.0, 1.0, 1.0};
 static const double DT = 0.002;
 static char dir[512];
-static FILE *values;
+FILE *values;
 
-static const char *path(const char *name)
+const char *fig_path(const char *name)
 {
     static char buf[600];
     snprintf(buf, sizeof buf, "%s/%s", dir, name);
@@ -60,7 +62,7 @@ static int phase(void)
     s[N] = (Series){"equilibrium (x*, y*)", &eq[0], &eq[1], 1, "#222222",
                     SVG_DOTS};
     Chart c = {"Lotka-Volterra orbits", "prey x", "predator y", 0, 3.5, 0, 2.1, NULL, 0, 7};
-    return svg_plot(path("phase.svg"), &c, s, N + 1);
+    return svg_plot(fig_path("phase.svg"), &c, s, N + 1);
 }
 
 /* S01: log10 error at t = 10 against log10 dt. */
@@ -91,7 +93,7 @@ static int convergence(void)
     Series s[2] = {{"Runge-Kutta, start (2, 0.5)", ex, ey, N, "#1f77b4", SVG_DOTS},
                    {"slope 4", gx, gy, 2, "#555555", SVG_LINE}};
     Chart c = {"Runge-Kutta error at t = 10", "log10 dt", "log10 error", 0, 0, 0, 0, NULL, 0, 0};
-    return svg_plot(path("convergence.svg"), &c, s, 2);
+    return svg_plot(fig_path("convergence.svg"), &c, s, 2);
 }
 
 /* S02: (V(t) - V(0)) / (V(0) - V*) over 20 periods for two steps. */
@@ -130,7 +132,7 @@ static int invariant(void)
     }
     Chart c = {"Drift of the conserved quantity, start (2, 0.5)", "t",
                "(V(t) - V(0)) / (V(0) - V*), units of 1e-12", 0, 0, 0, 0, NULL, 0, 0};
-    return svg_plot(path("invariant.svg"), &c, s, 2);
+    return svg_plot(fig_path("invariant.svg"), &c, s, 2);
 }
 
 /* S03: measured period against amplitude, with the small-oscillation period. */
@@ -153,7 +155,7 @@ static int period(void)
                    {"measured period", ax, ty, N, "#d62728", SVG_DOTS}};
     Chart c = {"Period against amplitude", "amplitude eps (start x = x* e^eps, y = y*)", "period",
                0, 1.6, 7, 13, NULL, 0, 8};
-    return svg_plot(path("period.svg"), &c, s, 2);
+    return svg_plot(fig_path("period.svg"), &c, s, 2);
 }
 
 /* S04: x(t) and y(t) over three periods with their equilibrium values. */
@@ -188,7 +190,7 @@ static int timeseries(void)
                    {"y* = alpha / beta", hx, hy1, 2, "#fcae91", SVG_LINE}};
     Chart c = {"Populations against time, start (3, 0.5)", "t", "population", 0, tend, 0, 5,
                NULL, 0, 0};
-    return svg_plot(path("timeseries.svg"), &c, s, 4);
+    return svg_plot(fig_path("timeseries.svg"), &c, s, 4);
 }
 
 int main(int argc, char **argv)
@@ -198,16 +200,17 @@ int main(int argc, char **argv)
         return 2;
     }
     strcpy(dir, argv[1]);
-    values = fopen(path("values.md"), "w");
+    values = fopen(fig_path("values.md"), "w");
     if (!values) {
         perror("values.md");
         return 1;
     }
     fprintf(values, "# Measured values\n\nWritten by `make theory-figs` (tests/theory_figs.c); "
-                    "do not edit by hand.\n\nalpha = 2/3, beta = 4/3, gamma = 1, delta = 1, "
+                    "do not edit by hand.\n\nLotka-Volterra: alpha = 2/3, beta = 4/3, gamma = 1, delta = 1, "
                     "dt = %.3f unless stated.\n\n| Figure | Point | Value |\n|---|---|---|\n",
             DT);
-    int bad = phase() | convergence() | invariant() | period() | timeseries();
+    int bad = phase() | convergence() | invariant() | period() | timeseries() |
+              figs_sir() | figs_logistic() | figs_fisher() | figs_hodgkin() | figs_nagumo();
     if (fclose(values) != 0 || bad) {
         fprintf(stderr, "theory_figs: could not write every figure\n");
         return 1;
