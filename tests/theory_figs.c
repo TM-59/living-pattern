@@ -206,10 +206,11 @@ int main(int argc, char **argv)
         return 1;
     }
     fprintf(values, "# Measured values\n\nWritten by `make theory-figs` (tests/theory_figs.c); "
-                    "do not edit by hand.\n\nalpha = 2/3, beta = 4/3, gamma = 1, delta = 1, "
+                    "do not edit by hand.\n\nLotka-Volterra: alpha = 2/3, beta = 4/3, gamma = 1, delta = 1, "
                     "dt = %.3f unless stated.\n\n| Figure | Point | Value |\n|---|---|---|\n",
             DT);
-    int bad = phase() | convergence() | invariant() | period() | timeseries();
+    int bad = phase() | convergence() | invariant() | period() | timeseries() |
+              figs_sir();
     if (fclose(values) != 0 || bad) {
         fprintf(stderr, "theory_figs: could not write every figure\n");
         return 1;

@@ -26,6 +26,19 @@ What `make test` compares with theory (measured on the current code, $\alpha = 2
 
 The orbits are closed because $V$ is conserved; small orbits oscillate with the period $T_0$, and larger ones take longer because they linger near the axes where the populations are small.
 
+### SIR epidemic
+
+Susceptible, infectious and removed fractions with $\dot s = -\beta s i$, $\dot i = \beta s i - \gamma i$, $\dot r = \gamma i$, followed from one case in a million to the end of the epidemic and compared with the threshold $R_0 = \beta/\gamma = 1$, the peak and the final-size equation ([src/sir.c](src/sir.c), theory in [docs/theory/02-sir.md](docs/theory/02-sir.md)).
+
+![Fraction ever infected against R0](docs/theory/figures/sir-final-size.svg)
+
+| Check ($\gamma = 1$, $\Delta t = 0.002$, $i_0 = 10^{-6}$) | Measured | Theory | Difference | Tolerance |
+|---|---|---|---|---|
+| $R_0 s_0$ at which $i$ starts to grow, $s_0 = 1 - 10^{-6}$ / $0.4$ | 1.00000050 / 1.00000125 | 1 | $\le 1.3 \times 10^{-6}$ | $1 \times 10^{-5}$ |
+| Peak of $i$, $R_0 = 3$ | 0.300462904 | $1 - (1 + \ln R_0 s_0)/R_0 = 0.300462904$ | $1.5 \times 10^{-10}$ | $1 \times 10^{-5}$ |
+| Fraction ever infected, $R_0 = 2$ | 0.796812472 | final-size equation 0.796812472 | $4.2 \times 10^{-14}$ in $s_\infty$ | $1 \times 10^{-8}$ |
+| Change of $s + i - \ln(s)/R_0$ over an epidemic, $R_0 = 3$ | $3.9 \times 10^{-14}$ | constant | — | $1 \times 10^{-9}$ |
+
 ## Running
 
 ```sh
@@ -40,7 +53,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Biology: the SIR epidemic, logistic growth, the Hodgkin–Huxley neuron, FitzHugh–Nagumo waves, Gray–Scott patterns, genetic drift, flocking and enzyme kinetics.
+Biology: logistic growth, the Hodgkin–Huxley neuron, FitzHugh–Nagumo waves, Gray–Scott patterns, genetic drift, flocking and enzyme kinetics.
 
 ## License
 

@@ -2,7 +2,7 @@
 
 Written by `make theory-figs` (tests/theory_figs.c); do not edit by hand.
 
-alpha = 2/3, beta = 4/3, gamma = 1, delta = 1, dt = 0.002 unless stated.
+Lotka-Volterra: alpha = 2/3, beta = 4/3, gamma = 1, delta = 1, dt = 0.002 unless stated.
 
 | Figure | Point | Value |
 |---|---|---|
@@ -34,3 +34,21 @@ alpha = 2/3, beta = 4/3, gamma = 1, delta = 1, dt = 0.002 unless stated.
 | period | amplitude 1.40 | 10.514871367 (T0 = 7.695298981, ratio 1.366402) |
 | period | amplitude 1.50 | 11.093894654 (T0 = 7.695298981, ratio 1.441646) |
 | time averages | start (3, 0.5), 3 periods | mean x 1.000000000000 (x* = 1.000000000000), mean y 0.500000000000 (y* = 0.500000000000) |
+| sir | R0 = 0.50 | infected 0.000002000, final-size equation 0.000002000; peak i 0.000001000, theory 0.000001000 |
+| sir | R0 = 0.75 | infected 0.000004000, final-size equation 0.000004000; peak i 0.000001000, theory 0.000001000 |
+| sir | R0 = 1.00 | infected 0.001413547, final-size equation 0.001413547; peak i 0.000001000, theory 0.000001000 |
+| sir | R0 = 1.25 | infected 0.371373138, final-size equation 0.371373138; peak i 0.021485959, theory 0.021485959 |
+| sir | R0 = 1.50 | infected 0.582812759, final-size equation 0.582812759; peak i 0.063023928, theory 0.063023928 |
+| sir | R0 = 1.75 | infected 0.712698664, final-size equation 0.712698664; peak i 0.108791550, theory 0.108791550 |
+| sir | R0 = 2.00 | infected 0.796812472, final-size equation 0.796812472; peak i 0.153426910, theory 0.153426910 |
+| sir | R0 = 2.25 | infected 0.853422641, final-size equation 0.853422641; peak i 0.195142571, theory 0.195142571 |
+| sir | R0 = 2.50 | infected 0.892644900, final-size equation 0.892644900; peak i 0.233484107, theory 0.233484107 |
+| sir | R0 = 2.75 | infected 0.920436657, final-size equation 0.920436657; peak i 0.268509123, theory 0.268509123 |
+| sir | R0 = 3.00 | infected 0.940479863, final-size equation 0.940479863; peak i 0.300462904, theory 0.300462904 |
+| sir | R0 = 3.25 | infected 0.955139856, final-size equation 0.955139856; peak i 0.329644924, theory 0.329644924 |
+| sir | R0 = 3.50 | infected 0.965984800, final-size equation 0.965984800; peak i 0.356353723, theory 0.356353723 |
+| sir | R0 = 3.75 | infected 0.974081740, final-size equation 0.974081740; peak i 0.380865376, theory 0.380865376 |
+| sir | R0 = 4.00 | infected 0.980172620, final-size equation 0.980172620; peak i 0.403426660, theory 0.403426660 |
+| sir | R0 = 4.25 | infected 0.984782784, final-size equation 0.984782784; peak i 0.424254593, theory 0.424254592 |
+| sir | R0 = 4.50 | infected 0.988289925, final-size equation 0.988289925; peak i 0.443538579, theory 0.443538578 |
+| sir | R0 = 4.75 | infected 0.990969109, final-size equation 0.990969109; peak i 0.461443450, theory 0.461443449 |

@@ -36,7 +36,7 @@ reached when $s = 1/R_0$, and then falls to zero; below it $i$ only falls.
 
 ![Orbits in the s, i plane](figures/sir-phase.svg)
 
-*Figure: orbits in the $(s, i)$ plane for $R_0 = 0.8$, $1.5$, $3$ and $5$ from $s_0 \approx 1$ (lines, time runs to the left) and the predicted peaks at $s = 1/R_0$ (dots).*
+*Figure: orbits in the $(s, i)$ plane for $R_0 = 0.8$, $1.5$, $3$ and $5$ from $s = 0.95$, $i = 0.05$ (lines, time runs to the left) and the predicted peaks at $s = 1/R_0$ (dots).*
 
 **Assumptions and where they break.** As in S05. The threshold concerns the average course; $R_0 > 1$ does not guarantee a large outbreak from a single case.
 
