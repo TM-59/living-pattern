@@ -4,8 +4,8 @@ LDLIBS  += -lm
 PYTHON  ?= python3
 
 # Each model is src/<model>.c with tests/test_<model>.c.
-MODELS  := lotka sir logistic
-SRC     := $(MODELS:%=src/%.c) src/ode.c
+MODELS  := lotka sir logistic fisher
+SRC     := $(MODELS:%=src/%.c) src/ode.c src/rng.c
 TESTS   := $(MODELS:%=test_%)
 HEADERS := $(wildcard src/*.h)
 FIGS    := tests/theory_figs.c $(wildcard tests/figs_*.c)

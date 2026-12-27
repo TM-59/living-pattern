@@ -11,6 +11,7 @@ Why the program is correct, from the repository alone: every law, theorem and nu
 1. [Lotka–Volterra predator–prey](01-lotka-volterra.md) — the model, its equilibria and the integrator, the conserved quantity, the small-oscillation period, the time averages
 2. [The SIR epidemic](02-sir.md) — the model and its first integral, the threshold $R_0 = 1$ and the peak, the final size
 3. [Logistic growth](03-logistic.md) — the model and its solution, the fastest growth
+4. [Wright–Fisher genetic drift](04-wright-fisher.md) — the fixation probability, the loss of heterozygosity, the fixation time
 
 ## How the pieces depend on each other
 
@@ -24,6 +25,8 @@ flowchart TD
     S05 --> S07["S07 final size"]
     S06 --> S07
     S08["S08 logistic growth and its solution"] --> S09["S09 fastest growth at K / 2"]
+    S10["S10 Wright-Fisher drift, fixation probability"] --> S11["S11 loss of heterozygosity"]
+    S10 --> S12["S12 fixation takes about 4N generations"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -39,6 +42,9 @@ flowchart TD
 | S07 | The susceptible fraction left at the end solves $\ln(s_0/s_\infty) = R_0 (s_0 + i_0 - s_\infty)$ | [2](02-sir.md) | `figures/sir-final-size.svg` | `src/sir.c#sir_final_susceptible`, `src/sir.c#sir_run` | `tests/test_sir.c#test_sir_final_size` |
 | S08 | $\dot N = rN(1 - N/K)$ has the solution $K/(1 + (K/N_0 - 1)e^{-rt})$; $0$ is unstable and $K$ stable | [3](03-logistic.md) | `figures/logistic-curves.svg`, `figures/logistic-convergence.svg` | `src/logistic.c#logistic_rate`, `src/logistic.c#logistic_step`, `src/logistic.c#logistic_solution` | `tests/test_logistic.c#test_logistic_curve_matches_the_solution`, `tests/test_logistic.c#test_logistic_error_falls_as_dt_to_the_fourth`, `tests/test_logistic.c#test_logistic_equilibria` |
 | S09 | Growth is fastest at $N = K/2$, at the rate $rK/4$, at $t^* = \ln(K/N_0 - 1)/r$ | [3](03-logistic.md) | `figures/logistic-rate.svg` | `src/logistic.c#logistic_inflection_time`, `src/logistic.c#logistic_inflection` | `tests/test_logistic.c#test_logistic_inflection` |
+| S10 | A neutral allele at frequency $x$ is fixed with probability $x$; a new one with probability $1/(2N)$ | [4](04-wright-fisher.md) | `figures/fisher-trajectories.svg`, `figures/fisher-fixation.svg` | `src/fisher.c#fisher_next`, `src/fisher.c#fisher_transition`, `src/fisher.c#fisher_run`, `src/fisher.c#fisher_fixation_probability` | `tests/test_fisher.c#test_fisher_new_allele_fixes_with_probability_1_over_2n`, `tests/test_fisher.c#test_fisher_fixation_probability_is_the_frequency`, `tests/test_fisher.c#test_fisher_transition_matrix_gives_the_same` |
+| S11 | The expected heterozygosity falls by the factor $1 - 1/(2N)$ per generation | [4](04-wright-fisher.md) | `figures/fisher-heterozygosity.svg` | `src/fisher.c#fisher_heterozygosity`, `src/fisher.c#fisher_next` | `tests/test_fisher.c#test_fisher_heterozygosity_decays` |
+| S12 | The fixation of a new neutral allele takes about $4N$ generations | [4](04-wright-fisher.md) | `figures/fisher-fixation-time.svg` | `src/fisher.c#fisher_fixation_time`, `src/fisher.c#fisher_run` | `tests/test_fisher.c#test_fisher_fixation_takes_4n_generations` |
 
 ## Checks and tolerances
 
@@ -77,6 +83,18 @@ All runs use $r = 0.7$, $K = 250$ and $\Delta t = 0.01$ unless stated.
 | `test_logistic_equilibria` | the rate at $0$ and $K$; growth and decay rates $10^{-6}K$ away from them against $\pm r$ | exact; $1 \times 10^{-5}$ (relative) | the quadratic term is $10^{-6}$ of the linear one |
 | `test_logistic_inflection` | $N_0/K = 0.004, 0.2$: time, population and rate of the fastest growth against $t^*$, $K/2$, $rK/4$ | $1 \times 10^{-5}$ (relative) | the parabola misplaces the maximum by $O(r^2\Delta t^3)$ |
 
+### Wright–Fisher drift
+
+Every run has a fixed seed, so a check gives the same result each time. Four standard errors were chosen before the first run: a correct program misses such a bound about once in 16 000 checks.
+
+| Test | What is compared | Tolerance | Why this tolerance |
+|---|---|---|---|
+| `test_fisher_new_allele_fixes_with_probability_1_over_2n` | $2N = 20, 50, 100$, one copy, 400 000 populations: share of fixations against $1/(2N)$ | 4 standard errors, $\sqrt{u(1 - u)/400\,000}$ each (0.7 %, 1.1 %, 1.6 % of $u$) | counting statistics of the fixations |
+| `test_fisher_fixation_probability_is_the_frequency` | $2N = 30$, 6, 15 and 24 copies, 20 000 populations: share of fixations against $x$ | 4 standard errors | counting statistics |
+| `test_fisher_transition_matrix_gives_the_same` | $2N = 10$: rows of $P$ add to 1; 500 applications of $P$ against $i/2N$ | $1 \times 10^{-12}$; $1 \times 10^{-10}$ | rounding; $0.9^{500} \approx 10^{-23}$ of the start is left |
+| `test_fisher_heterozygosity_decays` | $2N = 40$, $x = 0.5$, 50 000 populations: mean $2x(1 - x)$ at $t = 10, 20, 40, 80$ | 4 standard errors (from the sample variance) | sampling error of the mean |
+| `test_fisher_fixation_takes_4n_generations` | $2N = 100$, one copy, 400 000 populations: mean time of the fixations against $\bar t_1(1/2N)$ | 5 % | some 4000 fixations whose times scatter by about 54 % give 4 standard errors = 3.4 %, and the diffusion limit is off by $O(1/2N) = 1$ % |
+
 ## Public functions that state no law
 
 These are plumbing; they appear here so that the check can tell "not a law" from "forgotten".
@@ -84,4 +102,5 @@ These are plumbing; they appear here so that the check can tell "not a law" from
 | Function | What it is |
 |---|---|
 | `src/ode.c#ode_rk4` | one classical Runge–Kutta step of any system $y' = f(y)$, shared by the models after the first |
+| `src/rng.c#rng_uniform` | the SplitMix64 random number generator, uniform on $[0, 1)$ |
 | `src/svg.c#svg_plot` | writes the line and point charts of this handbook (`make theory-figs`) |
