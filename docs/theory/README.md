@@ -10,6 +10,7 @@ Why the program is correct, from the repository alone: every law, theorem and nu
 
 1. [Lotka–Volterra predator–prey](01-lotka-volterra.md) — the model, its equilibria and the integrator, the conserved quantity, the small-oscillation period, the time averages
 2. [The SIR epidemic](02-sir.md) — the model and its first integral, the threshold $R_0 = 1$ and the peak, the final size
+3. [Logistic growth](03-logistic.md) — the model and its solution, the fastest growth
 
 ## How the pieces depend on each other
 
@@ -22,6 +23,7 @@ flowchart TD
     S05["S05 SIR model, first integral"] --> S06["S06 threshold R0 = 1, peak"]
     S05 --> S07["S07 final size"]
     S06 --> S07
+    S08["S08 logistic growth and its solution"] --> S09["S09 fastest growth at K / 2"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -35,6 +37,8 @@ flowchart TD
 | S05 | $\dot s = -\beta s i$, $\dot i = \beta s i - \gamma i$, $\dot r = \gamma i$ keeps $s + i + r$ and $s + i - \ln(s)/R_0$ constant | [2](02-sir.md) | `figures/sir-timeseries.svg` | `src/sir.c#sir_derivative`, `src/sir.c#sir_step`, `src/sir.c#sir_invariant`, `src/sir.c#sir_run` | `tests/test_sir.c#test_sir_first_integral_is_constant` |
 | S06 | An epidemic grows if and only if $R_0 s_0 > 1$ ($R_0 = \beta/\gamma$); its peak is $s_0 + i_0 - (1 + \ln R_0 s_0)/R_0$ | [2](02-sir.md) | `figures/sir-phase.svg` | `src/sir.c#sir_r0`, `src/sir.c#sir_peak`, `src/sir.c#sir_run` | `tests/test_sir.c#test_sir_threshold_is_at_r0_one`, `tests/test_sir.c#test_sir_peak` |
 | S07 | The susceptible fraction left at the end solves $\ln(s_0/s_\infty) = R_0 (s_0 + i_0 - s_\infty)$ | [2](02-sir.md) | `figures/sir-final-size.svg` | `src/sir.c#sir_final_susceptible`, `src/sir.c#sir_run` | `tests/test_sir.c#test_sir_final_size` |
+| S08 | $\dot N = rN(1 - N/K)$ has the solution $K/(1 + (K/N_0 - 1)e^{-rt})$; $0$ is unstable and $K$ stable | [3](03-logistic.md) | `figures/logistic-curves.svg`, `figures/logistic-convergence.svg` | `src/logistic.c#logistic_rate`, `src/logistic.c#logistic_step`, `src/logistic.c#logistic_solution` | `tests/test_logistic.c#test_logistic_curve_matches_the_solution`, `tests/test_logistic.c#test_logistic_error_falls_as_dt_to_the_fourth`, `tests/test_logistic.c#test_logistic_equilibria` |
+| S09 | Growth is fastest at $N = K/2$, at the rate $rK/4$, at $t^* = \ln(K/N_0 - 1)/r$ | [3](03-logistic.md) | `figures/logistic-rate.svg` | `src/logistic.c#logistic_inflection_time`, `src/logistic.c#logistic_inflection` | `tests/test_logistic.c#test_logistic_inflection` |
 
 ## Checks and tolerances
 
@@ -61,6 +65,17 @@ All runs use $\gamma = 1$, $\Delta t = 0.002$, $i_0 = 10^{-6}$ and stop when $i 
 | `test_sir_threshold_is_at_r0_one` | the $R_0 s_0$ at which the simulated $i$ starts to grow, for $s_0 = 1 - 10^{-6}$ and $0.4$, against 1 | $1 \times 10^{-5}$ | growth is judged after one infectious period, in which $s$ falls by about $i_0 = 10^{-6}$ |
 | `test_sir_peak` | $R_0 = 0.9$: largest $i$ against $i_0$; $R_0 = 1.5, 3, 8$: against $i_{\max}$ | exact; $1 \times 10^{-5}$ (relative) | the peak is placed inside a step to $O(\Delta t^3)$ |
 | `test_sir_final_size` | $R_0 = 0.8, 0.95, 1.05, 1.5, 2, 3, 5$: simulated $s_\infty$ against the root of the final-size equation; the model's own root | $1 \times 10^{-8}$; $1 \times 10^{-12}$ (relative) | integration error plus the infections after the cutoff, at most $10^{-14} R_0/(1 - R_0 s_\infty)$; rounding |
+
+### Logistic growth
+
+All runs use $r = 0.7$, $K = 250$ and $\Delta t = 0.01$ unless stated.
+
+| Test | What is compared | Tolerance | Why this tolerance |
+|---|---|---|---|
+| `test_logistic_curve_matches_the_solution` | $N_0/K = 0.004, 0.2, 0.9, 3$, $0 < t \le 20$: largest relative difference between the integrated $N$ and the solution; between the two forms of the solution | $1 \times 10^{-8}$; $1 \times 10^{-12}$ | the Runge–Kutta error is about $(r\Delta t)^4 \approx 2 \times 10^{-9}$ times a constant below one; rounding |
+| `test_logistic_error_falls_as_dt_to_the_fourth` | $N_0 = 0.1K$: $\log_2$ of the ratio of the errors at $t = 5$ for $\Delta t = 0.2$ and $0.1$, against 4 | 5 % | the next term of the error is smaller by about $r\Delta t/2 = 0.07$, or 0.1 in the order |
+| `test_logistic_equilibria` | the rate at $0$ and $K$; growth and decay rates $10^{-6}K$ away from them against $\pm r$ | exact; $1 \times 10^{-5}$ (relative) | the quadratic term is $10^{-6}$ of the linear one |
+| `test_logistic_inflection` | $N_0/K = 0.004, 0.2$: time, population and rate of the fastest growth against $t^*$, $K/2$, $rK/4$ | $1 \times 10^{-5}$ (relative) | the parabola misplaces the maximum by $O(r^2\Delta t^3)$ |
 
 ## Public functions that state no law
 
